@@ -3,104 +3,85 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
-local detectorActivo = false
+-- SOLO FUNCIONA EN STEAL A BRAINROT
+if game.PlaceId ~= 109983668079237 then return end
 
--- GUI Principal
+-- USERID DE SPYDERSAMMY
+local SPYDERSAMMY_ID = 2678001507
+
+-- Crea la GUI
 local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "SpyderSammyCodeDetector"
+screenGui.Name = "SpyderSammyCodeUI"
 screenGui.ResetOnSpawn = false
 screenGui.Parent = playerGui
 
--- Botón principal "Códigos IA"
-local mainBtn = Instance.new("TextButton")
-mainBtn.Size = UDim2.new(0, 120, 0, 35)
-mainBtn.Position = UDim2.new(0, 10, 0, 10)
-mainBtn.BackgroundColor3 = Color3.fromRGB(255, 85, 0)
-mainBtn.Text = "CÓDIGOS IA"
-mainBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-mainBtn.Font = Enum.Font.GothamBold
-mainBtn.TextSize = 14
-mainBtn.Parent = screenGui
-Instance.new("UICorner", mainBtn).CornerRadius = UDim.new(0, 8)
-
--- Menu de activación
-local menuFrame = Instance.new("Frame")
-menuFrame.Size = UDim2.new(0, 250, 0, 140)
-menuFrame.Position = UDim2.new(0, 10, 0, 55)
-menuFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-menuFrame.Visible = false
-menuFrame.Parent = screenGui
-Instance.new("UICorner", menuFrame).CornerRadius = UDim.new(0, 12)
-
-local menuTitulo = Instance.new("TextLabel")
-menuTitulo.Size = UDim2.new(1, 0, 0, 40)
-menuTitulo.BackgroundTransparency = 1
-menuTitulo.Text = "DETECTOR SPYDERSAMMY"
-menuTitulo.TextColor3 = Color3.fromRGB(255, 85, 0)
-menuTitulo.Font = Enum.Font.GothamBold
-menuTitulo.TextSize = 15
-menuTitulo.Parent = menuFrame
-
+-- BOTÓN FLOTANTE PARA ABRIR/CERRAR
 local toggleBtn = Instance.new("TextButton")
-toggleBtn.Size = UDim2.new(1, -20, 0, 40)
-toggleBtn.Position = UDim2.new(0, 10, 0, 45)
-toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 80)
-toggleBtn.Text = "ACTIVAR"
+toggleBtn.Size = UDim2.new(0, 50, 0, 50)
+toggleBtn.Position = UDim2.new(0, 10, 0.5, -25)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(255, 85, 0)
+toggleBtn.Text = "IA"
 toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 toggleBtn.Font = Enum.Font.GothamBold
-toggleBtn.TextSize = 16
-toggleBtn.Parent = menuFrame
-Instance.new("UICorner", toggleBtn).CornerRadius = UDim.new(0, 8)
+toggleBtn.TextSize = 18
+toggleBtn.Active = true
+toggleBtn.Draggable = true
+toggleBtn.Parent = screenGui
+Instance.new("UICorner", toggleBtn).CornerRadius = UDim.new(1, 0)
 
-local estadoLabel = Instance.new("TextLabel")
-estadoLabel.Size = UDim2.new(1, -20, 0, 30)
-estadoLabel.Position = UDim2.new(0, 10, 0, 95)
-estadoLabel.BackgroundTransparency = 1
-estadoLabel.Text = "Estado: Desactivado"
-estadoLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
-estadoLabel.Font = Enum.Font.Gotham
-estadoLabel.TextSize = 13
-estadoLabel.Parent = menuFrame
+-- MENÚ PRINCIPAL - APARTADO DE CÓDIGOS
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 320, 0, 160)
+frame.Position = UDim2.new(0.5, -160, 0, -200)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BorderSizePixel = 0
+frame.Visible = false
+frame.Parent = screenGui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
 
--- Frame donde aparece el código detectado
-local codigoFrame = Instance.new("Frame")
-codigoFrame.Size = UDim2.new(0, 320, 0, 120)
-codigoFrame.Position = UDim2.new(0.5, -160, 0, -200)
-codigoFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-codigoFrame.BorderSizePixel = 0
-codigoFrame.Parent = screenGui
-Instance.new("UICorner", codigoFrame).CornerRadius = UDim.new(0, 12)
+local titulo = Instance.new("TextLabel")
+titulo.Size = UDim2.new(1, -30, 0, 35)
+titulo.Position = UDim2.new(0, 0, 0, 0)
+titulo.BackgroundTransparency = 1
+titulo.Text = "CÓDIGOS SPYDERSAMMY"
+titulo.TextColor3 = Color3.fromRGB(255, 85, 0)
+titulo.Font = Enum.Font.GothamBold
+titulo.TextSize = 15
+titulo.Parent = frame
 
-local codigoTitulo = Instance.new("TextLabel")
-codigoTitulo.Size = UDim2.new(1, 0, 0, 30)
-codigoTitulo.BackgroundTransparency = 1
-codigoTitulo.Text = "CÓDIGO DETECTADO"
-codigoTitulo.TextColor3 = Color3.fromRGB(255, 85, 0)
-codigoTitulo.Font = Enum.Font.GothamBold
-codigoTitulo.TextSize = 14
-codigoTitulo.Parent = codigoFrame
+-- BOTÓN X PARA CERRAR
+local cerrarBtn = Instance.new("TextButton")
+cerrarBtn.Size = UDim2.new(0, 30, 0, 30)
+cerrarBtn.Position = UDim2.new(1, -30, 0, 0)
+cerrarBtn.BackgroundTransparency = 1
+cerrarBtn.Text = "X"
+cerrarBtn.TextColor3 = Color3.fromRGB(255, 100, 100)
+cerrarBtn.Font = Enum.Font.GothamBold
+cerrarBtn.TextSize = 18
+cerrarBtn.Parent = frame
 
+-- APARTADO DONDE APARECEN LOS CÓDIGOS
 local codigoLabel = Instance.new("TextLabel")
-codigoLabel.Size = UDim2.new(1, -20, 0, 40)
-codigoLabel.Position = UDim2.new(0, 10, 0, 35)
+codigoLabel.Size = UDim2.new(1, -20, 0, 50)
+codigoLabel.Position = UDim2.new(0, 10, 0, 40)
 codigoLabel.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
-codigoLabel.Text = ""
+codigoLabel.Text = "ESPERANDO CÓDIGO..."
 codigoLabel.TextColor3 = Color3.fromRGB(0, 255, 100)
 codigoLabel.Font = Enum.Font.Code
-codigoLabel.TextSize = 22
+codigoLabel.TextSize = 20
 codigoLabel.TextWrapped = true
-codigoLabel.Parent = codigoFrame
+codigoLabel.Parent = frame
 Instance.new("UICorner", codigoLabel).CornerRadius = UDim.new(0, 8)
 
 local copiarBtn = Instance.new("TextButton")
-copiarBtn.Size = UDim2.new(1, -20, 0, 30)
-copiarBtn.Position = UDim2.new(0, 10, 0, 80)
-copiarBtn.BackgroundColor3 = Color3.fromRGB(0, 140, 255)
+copiarBtn.Size = UDim2.new(1, -20, 0, 35)
+copiarBtn.Position = UDim2.new(0, 10, 0, 100)
+copiarBtn.BackgroundColor3 = Color3.fromRGB(255, 85, 0)
 copiarBtn.Text = "TOCA PARA COPIAR"
 copiarBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 copiarBtn.Font = Enum.Font.GothamBold
 copiarBtn.TextSize = 16
-copiarBtn.Parent = codigoFrame
+copiarBtn.Parent = frame
 Instance.new("UICorner", copiarBtn).CornerRadius = UDim.new(0, 8)
 
 local copiarTextBox = Instance.new("TextBox")
@@ -111,57 +92,59 @@ copiarTextBox.Visible = false
 copiarTextBox.ClearTextOnFocus = false
 copiarTextBox.Parent = screenGui
 
--- Funciones
-local function mostrarCodigo(codigo)
-	codigoLabel.Text = codigo
-	copiarTextBox.Text = codigo
-	
-	local tweenIn = TweenService:Create(codigoFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back), {Position = UDim2.new(0.5, -160, 0, 20)})
+-- Variables
+local menuAbierto = false
+local ultimoCodigo = ""
+
+-- Funciones abrir/cerrar
+local function abrirMenu()
+	if menuAbierto then return end
+	menuAbierto = true
+	frame.Visible = true
+	local tweenIn = TweenService:Create(frame, TweenInfo.new(0.3, Enum.EasingStyle.Back), {Position = UDim2.new(0.5, -160, 0.5, -80)})
 	tweenIn:Play()
-	
-	task.delay(20, function()
-		local tweenOut = TweenService:Create(codigoFrame, TweenInfo.new(0.4, Enum.EasingStyle.Back), {Position = UDim2.new(0.5, -160, 0, -200)})
-		tweenOut:Play()
-	end)
 end
 
-local function procesarMensajeCompleto(mensaje)
-	-- Quita todo lo que no sea letra o número y junta todo
-	local limpio = mensaje:gsub("[^%w]", "")
-	limpio = string.upper(limpio)
-	return limpio
+local function cerrarMenu()
+	if not menuAbierto then return end
+	menuAbierto = false
+	local tweenOut = TweenService:Create(frame, TweenInfo.new(0.3, Enum.EasingStyle.Back), {Position = UDim2.new(0.5, -160, 0, -200)})
+	tweenOut:Play()
+	tweenOut.Completed:Wait()
+	frame.Visible = false
 end
 
--- Toggle Activar/Desactivar
+-- Botones
 toggleBtn.MouseButton1Click:Connect(function()
-	detectorActivo = not detectorActivo
-	
-	if detectorActivo then
-		toggleBtn.Text = "DESACTIVAR"
-		toggleBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
-		estadoLabel.Text = "Estado: Activado"
-		estadoLabel.TextColor3 = Color3.fromRGB(0, 255, 100)
+	if menuAbierto then
+		cerrarMenu()
 	else
-		toggleBtn.Text = "ACTIVAR"
-		toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 80)
-		estadoLabel.Text = "Estado: Desactivado"
-		estadoLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
+		abrirMenu()
 	end
 end)
 
--- Abrir/cerrar menú
-mainBtn.MouseButton1Click:Connect(function()
-	menuFrame.Visible = not menuFrame.Visible
-end)
+cerrarBtn.MouseButton1Click:Connect(cerrarMenu)
+
+-- Función para mostrar código en el apartado
+local function mostrarCodigo(codigo)
+	local codigoMayus = string.upper(codigo)
+	ultimoCodigo = codigoMayus
+	codigoLabel.Text = codigoMayus
+	copiarTextBox.Text = codigoMayus
+	
+	abrirMenu() -- abre el apartado automático cuando detecta código
+end
 
 -- Botón copiar
 copiarBtn.MouseButton1Click:Connect(function()
+	if ultimoCodigo == "" then return end
+	
 	copiarTextBox.Visible = true
 	copiarTextBox:CaptureFocus()
 	copiarTextBox.SelectAll(copiarTextBox)
 	
 	if setclipboard then
-		setclipboard(copiarTextBox.Text)
+		setclipboard(ultimoCodigo)
 		copiarBtn.Text = "¡COPIADO!"
 	else
 		copiarBtn.Text = "¡SELECCIONADO!"
@@ -173,16 +156,28 @@ copiarBtn.MouseButton1Click:Connect(function()
 	end)
 end)
 
--- Detectar mensaje de SpyderSammy
+-- PROCESAR CÓDIGO: Quita "Use code:", junta palabras separadas
+local function procesarCodigo(mensaje)
+	local msg = mensaje:lower()
+	msg = msg:gsub("use%s*code:?%s*", "")
+	msg = msg:gsub("new%s*code:?%s*", "")
+	msg = msg:gsub("code:?%s*", "")
+	msg = msg:gsub("codigo:?%s*", "")
+	msg = msg:gsub("[^%w]", "") -- quita espacios, guiones, símbolos y junta todo
+	msg = string.upper(msg)
+	return msg
+end
+
+-- Detectar mensaje de SpyderSammy POR USERID
 local function detectarMensaje(plr, mensaje)
-	if not detectorActivo then return end
-	
-	if plr.Name:lower() == "spydersammy" then
-		local codigoProcesado = procesarMensajeCompleto(mensaje)
-		
-		-- Solo mostrar si tiene 4+ caracteres para evitar mensajes cortos
-		if #codigoProcesado >= 4 then
-			mostrarCodigo(codigoProcesado)
+	if plr.UserId == SPYDERSAMMY_ID then -- ahora usa el ID, no el nombre
+		local msgLower = mensaje:lower()
+		if msgLower:find("code") or msgLower:find("codigo") then
+			local codigoLimpio = procesarCodigo(mensaje)
+			
+			if #codigoLimpio >= 4 and #codigoLimpio <= 20 then
+				mostrarCodigo(codigoLimpio)
+			end
 		end
 	end
 end
@@ -195,4 +190,4 @@ Players.PlayerAdded:Connect(function(plr)
 	plr.Chatted:Connect(function(msg) detectarMensaje(plr, msg) end)
 end)
 
-print("Detector de SpyderSammy cargado. Actívalo desde el botón CÓDIGOS IA")
+print("Detector activo para SpyderSammy [ID: 2678001507] en Steal a Brainrot")
